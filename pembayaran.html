@@ -1,0 +1,143 @@
+<!-- <?php
+session_start();
+include 'koneksi.php'; // koneksi ke database
+
+// cek user login
+if(!isset($_SESSION['id_user'])){
+    header("Location: login.php");
+    exit;
+}
+
+// ambil id paket dari URL
+// sebelumnya $id_paket = $_GET['id'] ?? 1; (ini sudah benar)
+// Pastikan pakai $_GET['id'] agar paket yang dipilih sesuai link dari paket.php
+$id_paket = isset($_GET['id']) ? intval($_GET['id']) : 1;
+
+// ambil data paket dari database
+$query = mysqli_query($koneksi, "SELECT * FROM paket WHERE id_paket='$id_paket'");
+$paket = mysqli_fetch_assoc($query);
+?> -->
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pembayaran Paket</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <h1>Les Matematika Intensif</h1>
+    <nav>
+        <a href="index.html">Beranda</a>
+        <a href="paket.php">Paket</a>
+    </nav>
+</header>
+
+<div class="container">
+    <h2>Halaman Pembayaran</h2>
+    <p>Silakan selesaikan pembayaran untuk mengaktifkan paket les</p>
+
+    <div class="detail-paket">
+        <h3>Detail Paket Dipilih</h3>
+        <ul>
+            <li>Nama Paket: <strong><?= $paket['nama_paket']; ?></strong></li>
+            <li>Jumlah Pertemuan: <?= $paket['jumlah_pertemuan']; ?>x Offline</li>
+            <li>Ujian Online: <?= $paket['jumlah_ujian']; ?>x</li>
+            <li>Bonus: <?= $paket['bonus']; ?></li>
+        </ul>
+        <div class="harga-total">
+            Total Pembayaran: Rp <?= number_format($paket['harga'],0,',','.'); ?>
+        </div>
+    </div>
+
+    <form class="payment-form" id="paymentForm" enctype="multipart/form-data">
+        <input type="hidden" name="id_paket" value="<?= $paket['id_paket']; ?>">
+        <input type="hidden" name="id_user" value="<?= $_SESSION['id_user']; ?>">
+
+        <label>Metode Pembayaran</label>
+        <select name="metode_pembayaran" id="metode_pembayaran" required>
+            <option value="">-- Pilih Metode --</option>
+            <option value="Transfer Bank">Transfer Bank</option>
+            <option value="E-Wallet">E-Wallet</option>
+            <option value="Bayar di Tempat">Bayar di Tempat</option>
+        </select>
+
+        <label>Nama Pengirim</label>
+        <input type="text" name="nama_pengirim" placeholder="Nama sesuai rekening / e-wallet" required>
+
+        <label>Bukti Pembayaran</label>
+        <input type="file" name="bukti_pembayaran" id="bukti_pembayaran">
+
+        <button type="submit" class="btn-primary">Konfirmasi Pembayaran</button>
+    </form>
+
+    <div class="note">
+        * Setelah pembayaran dikonfirmasi, paket les akan segera aktif
+    </div>
+</div>
+
+<!-- POPUP SUKSES ONLINE -->
+<div id="popupOnline" class="popup">
+    <div class="popup-content">
+        <h3>Pembayaran Berhasil</h3>
+        <p>Status LUNAS, paket aktif!</p>
+        <button onclick="closePopup('popupOnline')">OK</button>
+    </div>
+</div>
+
+<!-- POPUP BAYAR DI TEMPAT -->
+<div id="popupCOD" class="popup">
+    <div class="popup-content">
+        <h3>Pembayaran Dicatat</h3>
+        <p>Status MENUNGGU, paket aktif!</p>
+        <button onclick="closePopup('popupCOD')">OK</button>
+    </div>
+</div>
+
+<script>
+document.getElementById('paymentForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var formData = new FormData(this);
+    var metode = formData.get('metode_pembayaran');
+    var file = formData.get('bukti_pembayaran');
+
+    // validasi wajib file hanya untuk transfer/e-wallet
+    if((metode === 'Transfer Bank' || metode === 'E-Wallet') && !file.name){
+        alert('Silakan upload bukti pembayaran.');
+        return;
+    }
+
+    fetch('proses_pembayaran.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.status === 'success'){
+            if(metode === 'Bayar di Tempat'){
+                openPopup('popupCOD');
+            } else {
+                openPopup('popupOnline');
+            }
+        } else {
+            alert(data.msg);
+        }
+    })
+    .catch(err => alert('Terjadi kesalahan: '+err));
+});
+
+function openPopup(id){
+    document.getElementById(id).style.display = 'flex';
+    document.documentElement.classList.add('no-scroll');
+}
+function closePopup(id){
+    document.getElementById(id).style.display = 'none';
+    document.documentElement.classList.remove('no-scroll');
+}
+</script>
+
+</body>
+</html>

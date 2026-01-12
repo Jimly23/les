@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Paket & Harga Les</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Les Matematika Intensif</h1>
+        <nav>
+            <a href="index.html">Beranda</a>
+            <a href="paket.php">Paket</a>
+            <a href="login.html">Masuk</a>
+            <a href="register.html">Daftar</a>
+            <a href="ujian.php">Masuk</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h2>Paket & Harga Les</h2>
+        <p>Pilih paket yang sesuai dengan kebutuhan belajarmu</p>
+
+        <div class="paket-wrapper">
+
+            <div class="paket">
+                <h3><span class="paket-icon" aria-hidden="true">
+                    <!-- book icon -->
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 6.5A2.5 2.5 0 0 1 5.5 4H20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M3 19.5A2.5 2.5 0 0 0 5.5 22H20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M3 6.5v13M5.5 4v18" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+                    </svg>
+                </span> Paket Basic</h3>
+                <p class="harga">Rp 300.000</p>
+                <ul>
+                    <li>8x pertemuan offline</li>
+                    <li>1x ujian online</li>
+                    <li>Materi dasar ujian</li>
+                </ul>
+                <!-- Kirim id paket 1 -->
+                <a href="pembayaran.php?id=1" class="btn-primary">Pilih Paket</a>
+            </div>
+
+        
+            <div class="paket featured">
+                <h3><span class="paket-icon" aria-hidden="true">
+                    <!-- lightning icon -->
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span> Paket Intensif</h3>
+                <p class="harga">Rp 500.000</p>
+                <ul>
+                    <li>12x pertemuan offline</li>
+                    <li>3x ujian online</li>
+                    <li>Pembahasan soal</li>
+                </ul>
+                <!-- Kirim id paket 2 -->
+                <a href="pembayaran.php?id=2" class="btn-primary">Pilih Paket</a>
+            </div>
+
+            
+            <div class="paket">
+                <h3><span class="paket-icon" aria-hidden="true">
+                    <!-- crown icon -->
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M2 9l4 10h12l4-10-6 3-4-6-4 6-6-3z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span> Paket Premium</h3>
+                <p class="harga">Rp 750.000</p>
+                <ul>
+                    <li>20x pertemuan offline</li>
+                    <li>5x ujian online</li>
+                    <li>Konsultasi guru</li>
+                    <li>Latihan soal tambahan</li>
+                </ul>
+                <!-- Kirim id paket 3 -->
+                <a href="pembayaran.php?id=3" class="btn-primary">Pilih Paket</a>
+            </div>
+        </div>
+    </div>
+
+
+</body>
+</html>

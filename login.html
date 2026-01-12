@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Registrasi Siswa</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+        <header>
+        <h1>Les Matematika Intensif</h1>
+        <nav>
+            <a href="index.html">Beranda</a>
+            <a href="paket.php">Paket</a>
+            <a href="login.html">Masuk</a>
+            <a href="register.html">Daftar</a>
+            <a href="ujian.php">Masuk</a>
+        </nav>
+        </header>
+<class="login-page">
+    <div class="register-container">
+        <h1>Form Pendaftaran</h1>
+        <p>Les Matematika Intensif Kelas 9 SMP</p>
+
+        <form action="login.php" method="POST">
+
+            <label>Email</label>
+            <input type="email" name="email" placeholder="contoh@email.com">
+
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Minimal 8 karakter">
+
+            <button type="submit">Masuk</button>
+        </form>
+
+        <div class="login-link">
+            Belum punya akun? <a href="register.html">Daftar di sini</a>
+        </div>
+    </div>
+<div id="loginPopup" class="popup">
+    <div class="popup-content">
+        <h3>Login Berhasil</h3>
+        <p>Kamu berhasil Login!</p>
+        <button onclick="closeLoginPopup()">OK</button>
+    </div>
+</div>
+</class>
+    
+
+
+<script src="script.js"></script>
+<script>
+  const params = new URLSearchParams(window.location.search);
+
+  if (params.get('register') === 'success') {
+    alert('Registrasi berhasil! Silakan login.');
+  } 
+  else if (params.get('error') === 'password') {
+    alert('Password salah! Silakan coba lagi.');
+  }
+  else if (params.get('error') === 'user') {
+    alert('Email tidak ditemukan!');
+  }
+</script>
+
+</body>
+</html>
+
+

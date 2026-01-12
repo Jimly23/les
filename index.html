@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Les Matematika Kelas 9 SMP</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Les Matematika Intensif Mulia Ilmu</h1>
+        <nav>
+            <a href="index.html">Beranda</a>
+            <a href="paket.php">Paket</a>
+            <a href="ujian.php">Ujian</a>
+            <a href="login.html">Masuk</a>
+            <a href="register.html">Daftar</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h2>Persiapan Ujian Matematika Kelas 9 SMP</h2>
+        <p>
+            Program les offline dengan sistem ujian online untuk membantu siswa
+            meraih nilai terbaik dalam ujian Matematika.
+        </p>
+        <a href="#" id="openPromo" class="btn-primary">Lihat Paket Les</a>
+    </section>
+
+    <section class="promo">
+        <h3>🎉 Promo Spesial Pengguna Baru</h3>
+        <p>Pilih keuntungan yang kamu dapatkan:</p><br>
+
+        <label>
+            <input type="checkbox"> Diskon <strong>30%</strong> untuk pendaftar baru
+        </label>
+
+        <label>
+            <input type="checkbox"> Gratis <strong>1x Ujian Online</strong>
+        </label>
+
+        <label>
+            <input type="checkbox"> Akses pembahasan soal setelah ujian
+        </label>
+    </section>
+
+    <section class="features">
+        <div class="feature-box">
+            <h4>Materi Terfokus</h4>
+            <p>Materi disesuaikan dengan kisi-kisi ujian Matematika kelas 9.</p>
+        </div>
+
+<div class="feature-box" id="ujianOnline">
+    <h4>Ujian Online</h4>
+    <p>Evaluasi kemampuan melalui ujian online berbasis web.</p>
+</div>
+
+        <div class="feature-box">
+            <h4>Guru Berpengalaman</h4>
+            <p>Dibimbing oleh guru yang berpengalaman dan profesional.</p>
+        </div>
+    </section>
+
+    <!-- Modal Promo -->
+    <div class="modal" id="promoModal" aria-hidden="true">
+        <div class="modal__overlay" data-close></div>
+        <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button class="modal__close" aria-label="Tutup" data-close>&times;</button>
+            <h3 id="modalTitle">🎉 Promo Spesial Pendaftar Baru</h3>
+            <p>Daftar sekarang dan dapatkan <strong>30% diskon</strong> plus 1x ujian online gratis.</p>
+            <ul class="modal__list">
+                <li>Diskon 30% untuk pendaftar baru</li>
+                <li>Gratis 1x Ujian Online</li>
+                <li>Akses pembahasan soal setelah ujian</li>
+            </ul>
+            <div class="modal__actions">
+                <a href="register.html" class="btn-primary">Daftar Sekarang</a>
+                <button class="btn-ghost" data-close>Batal</button>
+            </div>
+        </div>
+    </div>
+<div class="popup" id="ujianPopup" aria-hidden="true">
+    <div class="popup-overlay"></div>
+    <div class="popup-box">
+        <h3>⚠️ Informasi</h3>
+        <p>Maaf, Jadwal belum tersedia</p>
+        <button class="btn-primary" id="closePopup">OK</button>
+    </div>
+</div>
+    <footer>
+        <p>© 2025 Les Matematika Kelas 9 SMP | Belajar Fokus, Nilai Maksimal</p>
+    </footer>
+
+</body>
+
+    <script>
+        (function(){
+            const modal = document.getElementById('promoModal');
+            const openBtn = document.getElementById('openPromo');
+            const closeEls = modal ? modal.querySelectorAll('[data-close]') : [];
+
+            function openModal(){
+                if(!modal) return;
+                modal.setAttribute('aria-hidden','false');
+                document.documentElement.classList.add('no-scroll');
+            }
+
+            function closeModal(){
+                if(!modal) return;
+                modal.setAttribute('aria-hidden','true');
+                document.documentElement.classList.remove('no-scroll');
+            }
+
+            openBtn && openBtn.addEventListener('click', function(e){
+                e.preventDefault();
+                openModal();
+            });
+
+            closeEls.forEach(function(btn){
+                btn.addEventListener('click', closeModal);
+            });
+
+            // Close on ESC
+            document.addEventListener('keydown', function(e){
+                if(e.key === 'Escape') closeModal();
+            });
+
+            // Auto-open after short delay for first-time visitors
+            window.addEventListener('load', function(){
+                setTimeout(openModal, 900);
+            });
+        })();
+    </script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const ujian = document.getElementById("ujianOnline");
+        const popup = document.getElementById("ujianPopup");
+        const closeBtn = document.getElementById("closePopup");
+        const overlay = popup.querySelector(".popup-overlay");
+
+        function openPopup() {
+            popup.setAttribute("aria-hidden", "false");
+            document.documentElement.classList.add("no-scroll");
+        }
+
+        function closePopup() {
+            popup.setAttribute("aria-hidden", "true");
+            document.documentElement.classList.remove("no-scroll");
+        }
+
+        ujian.addEventListener("click", openPopup);
+        closeBtn.addEventListener("click", closePopup);
+        overlay.addEventListener("click", closePopup);
+    });
+</script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const ujianCard = document.getElementById("ujianOnline");
+        const menuUjian = document.getElementById("menuUjian");
+        const popup = document.getElementById("ujianPopup");
+        const closeBtn = document.getElementById("closePopup");
+        const overlay = popup.querySelector(".popup-overlay");
+
+        function openPopup(e) {
+            if (e) e.preventDefault();
+            popup.setAttribute("aria-hidden", "false");
+            document.documentElement.classList.add("no-scroll");
+        }
+
+        function closePopup() {
+            popup.setAttribute("aria-hidden", "true");
+            document.documentElement.classList.remove("no-scroll");
+        }
+
+        // Klik card "Ujian Online"
+        ujianCard && ujianCard.addEventListener("click", openPopup);
+
+        // Klik menu "Ujian" di navbar
+        menuUjian && menuUjian.addEventListener("click", openPopup);
+
+        closeBtn.addEventListener("click", closePopup);
+        overlay.addEventListener("click", closePopup);
+    });
+</script>
+</html>

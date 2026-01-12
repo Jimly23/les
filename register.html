@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrasi Siswa</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+        <header>
+        <h1>Les Matematika Intensif Mulia Ilmu</h1>
+        <nav>
+            <a href="index.html">Beranda</a>
+            <a href="paket.php">Paket</a>
+            <a href="ujian.php">Ujian</a>
+            <a href="login.html">Masuk</a>
+            <a href="register.html">Daftar</a>
+        </nav>
+        </header>
+
+    <div class="register-container">
+        <h1>Form Pendaftaran</h1>
+        <p>Les Matematika Intensif Kelas 9 SMP</p>
+
+       <form action="register.php" method="POST">
+
+
+            <label>Nama Lengkap</label>
+            <input type="text" name="nama_lengkap" placeholder="Masukkan nama lengkap">
+
+            <label>Tempat Lahir</label>
+            <input type="text" name="tempat_lahir" placeholder="Contoh: Jakarta">
+
+            <label>Tanggal Lahir</label>
+            <input type="date" name="tanggal_lahir">
+
+            <label>Asal Sekolah</label>
+            <input type="text" name="asal_sekolah" placeholder="Nama sekolah">
+
+            <label>Nama Orang Tua / Wali</label>
+            <input type="text" name="nama_wali" placeholder="Nama orang tua atau wali">
+
+            <label>Alamat</label>
+            <textarea name="alamat" placeholder="Alamat lengkap"></textarea>
+
+            <label>Nomor Telepon</label>
+            <input type="tel" name="no_telepon" placeholder="08xxxxxxxxxx">
+
+            <label>Email</label>
+            <input type="email" name="email" placeholder="contoh@email.com">
+
+            <label>Password</label>
+          <input type="password" name="password" placeholder="Minimal 8 karakter">
+
+            <button type="submit">Daftar Sekarang</button>
+        </form>
+
+        <div class="login-link">
+            Sudah punya akun? <a href="login.html">Masuk di sini</a>
+        </div>
+    </div>
+<div id="registerPopup" class="popup">
+    <div class="popup-content">
+        <h3>Pendaftaran Berhasil</h3>
+        <p>Akun Anda berhasil didaftarkan</p>
+        <button onclick="closeRegisterPopup()">OK</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
